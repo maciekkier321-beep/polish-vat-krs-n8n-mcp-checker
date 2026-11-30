@@ -30,3 +30,15 @@ Add this to your MCP configuration to let AI agents verify Polish companies auto
     }
   }
 }
+```
+
+## 3. Direct REST API / Make.com HTTP Call
+- **Method:** `POST`
+- **URL:** `https://api.apify.com/v2/acts/lupik~pl-b2b-risk-oracle/run-sync-get-dataset-items?token=YOUR_APIFY_API_TOKEN`
+- **Body (JSON):** `{"nip": "5261040828", "bankAccount": "", "amount": 20000}`
+
+## Automatyczna weryfikacja kontrahentów B2B w n8n i Make (Polska)
+Jedno wywołanie po numerze NIP zwraca czysty JSON ze statusem VAT z Białej Listy MF (wraz z urzędowym `mfRequestId`), weryfikacją rachunku bankowego (NRB), flagami upadłości/likwidacji z KRS oraz rekomendacją Mechanizmu Podzielonej Płatności (MPP / Załącznik nr 16). Gotowy szablon do zaimportowania w n8n znajduje się w pliku `n8n-workflow.json`.
+
+## Pricing
+Pay-per-event on Apify: **$0.10 per successful verification** (invalid NIPs and government API outages are free).
