@@ -1,6 +1,6 @@
 # PL B2B Risk Oracle — Polish VAT White List, KRS & Split Payment API (n8n / Make / MCP)
 
-Automated real-time Polish B2B counterparty due diligence in a single API / MCP call. Built for **n8n**, **Make**, and **AI agents (Claude, Cursor)** to verify Polish contractors before paying invoices.
+Automated real-time Polish B2B counterparty due diligence in a single API or MCP call. Built for **n8n**, **Make**, and **AI agents (Claude, Cursor)** to verify Polish contractors before paying invoices.
 
 **Run on Apify Store:** https://apify.com/lupik/pl-b2b-risk-oracle
 
@@ -10,13 +10,23 @@ Automated real-time Polish B2B counterparty due diligence in a single API / MCP 
 - **KRS Open API** bankruptcy and liquidation risk flags
 - **Deterministic Risk Score (0–100)** and **Split Payment (MPP)** recommendation (15,000 PLN threshold & VAT Annex 16)
 
-## Ready-to-use n8n Workflow Template
+## 1. Ready-to-use n8n Workflow Template
 1. Download [`n8n-workflow.json`](./n8n-workflow.json) from this repository.
-2. In n8n, open a workflow and select **Import from File**.
-3. Open the **Check Polish VAT & KRS (Apify)** HTTP Request node and replace `YOUR_APIFY_API_TOKEN` with your Apify API token.
+2. In n8n, open a workflow and click **Import from File**.
+3. Open the **Check Polish VAT & KRS (Apify)** HTTP Request node and replace `YOUR_APIFY_API_TOKEN` with your Apify token.
 
-## Automatyczna weryfikacja kontrahentów B2B w n8n i Make (Polska)
-Jedno wywołanie po numerze NIP zwraca czysty JSON ze statusem VAT z Białej Listy MF (wraz z urzędowym `mfRequestId`), weryfikacją rachunku bankowego (NRB), flagami upadłości/likwidacji z KRS oraz rekomendacją Mechanizmu Podzielonej Płatności (MPP / Załącznik nr 16). Gotowy szablon do zaimportowania w n8n znajduje się w pliku `n8n-workflow.json`.
+## 2. Claude Desktop / Cursor MCP Setup
+Add this to your MCP configuration to let AI agents verify Polish companies automatically:
 
-## Pricing
-Pay-per-event on Apify: **$0.10 per successful verification** (invalid NIPs and government API outages are free).
+```json
+{
+  "mcpServers": {
+    "apify-pl-b2b": {
+      "command": "npx",
+      "args": ["-y", "@apify/actors-mcp-server", "--actors", "lupik/pl-b2b-risk-oracle"],
+      "env": {
+        "APIFY_TOKEN": "YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
