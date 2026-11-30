@@ -1,0 +1,97 @@
+{
+  "name": "PL B2B Risk Oracle - Polish VAT White List & KRS Check",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "a1b2c3d4-0001-4000-8000-000000000001",
+      "name": "When clicking 'Test workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-nip",
+              "name": "nip",
+              "value": "5261040828",
+              "type": "string"
+            },
+            {
+              "id": "field-nrb",
+              "name": "bankAccount",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "field-amount",
+              "name": "amount",
+              "value": 20000,
+              "type": "number"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "a1b2c3d4-0002-4000-8000-000000000002",
+      "name": "Contractor Data (NIP)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [460, 300]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.apify.com/v2/acts/lupik~pl-b2b-risk-oracle/run-sync-get-dataset-items",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "token",
+              "value": "YOUR_APIFY_API_TOKEN"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"nip\": \"{{ $json.nip }}\",\n  \"bankAccount\": \"{{ $json.bankAccount }}\",\n  \"amount\": {{ $json.amount }}\n}",
+        "options": {}
+      },
+      "id": "a1b2c3d4-0003-4000-8000-000000000003",
+      "name": "Check Polish VAT & KRS (Apify)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [680, 300]
+    }
+  ],
+  "connections": {
+    "When clicking 'Test workflow'": {
+      "main": [
+        [
+          {
+            "node": "Contractor Data (NIP)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Contractor Data (NIP)": {
+      "main": [
+        [
+          {
+            "node": "Check Polish VAT & KRS (Apify)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
